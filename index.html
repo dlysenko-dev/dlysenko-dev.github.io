@@ -1,288 +1,511 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Данил Лысенко — Python-разработчик</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Данил Лысенко — Junior Fullstack Developer</title>
+<meta name="description" content="Данил Лысенко — учусь и строю на Python, FastAPI, React. Менее года в коммерческой разработке, ищу первую позицию junior fullstack/backend. Честная история роста.">
+<meta name="author" content="Данил Лысенко">
+<meta property="og:title" content="Данил Лысенко — Junior Fullstack Developer">
+<meta property="og:description" content="Менее года в разработке. Python · FastAPI · React. Ищу первую позицию.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Токены (премиум-стиль: warm off-white + ink + one acid accent) ===== */
+  :root{
+    --bg:#F8F6F5; --ink:#111111; --ink-soft:#2A2A2A;
+    --muted:#898989; --muted-2:#C6C5C5;
+    --line:rgba(17,17,17,.10);
+    --hi:#C9FF3B;                /* acid accent — ~5% пикселей */
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --serif:'Spectral',Georgia,serif;
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:16px;scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-weight:400;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;cursor:none;
+  }
+  @media(pointer:coarse){ body{cursor:auto} }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
+  @media(max-width:640px){ .wrap{padding:0 20px} }
+
+  /* ===== GRAIN OVERLAY ===== */
+  body::after{
+    content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== CUSTOM CURSOR ===== */
+  .cursor-dot,.cursor-ring{
+    position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9999;
+    transform:translate3d(-50%,-50%,0);will-change:transform;
+  }
+  .cursor-dot{width:6px;height:6px;background:#fff;mix-blend-mode:difference}
+  .cursor-ring{width:34px;height:34px;border:1px solid #fff;mix-blend-mode:difference;
+    transition:width .25s ease-out,height .25s ease-out}
+  .cursor-ring.big{width:64px;height:64px}
+  @media(pointer:coarse){ .cursor-dot,.cursor-ring{display:none} }
+
+  /* ===== PRELOADER ===== */
+  #preloader{position:fixed;inset:0;background:var(--bg);z-index:10000;
+    display:flex;align-items:flex-end;padding:40px;
+    transition:transform 1s cubic-bezier(.77,0,.18,1)}
+  #preloader.done{transform:translateY(-100%)}
+  .pre-bar{width:100%;height:1px;background:var(--line);position:relative;overflow:hidden}
+  .pre-bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+  .pre-meta{position:absolute;bottom:40px;right:40px;font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+  .pre-name{position:absolute;top:40px;left:40px;font-weight:700;font-size:15px}
+
+  /* ===== NAV ===== */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 40px;
+    display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;color:#fff}
+  .logo{font-weight:700;font-size:16px;letter-spacing:-.02em}
+  .nav-links{display:flex;gap:30px;align-items:center;font-size:14px;font-weight:500}
+  .nav-links a{opacity:.7;transition:opacity .3s}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{border:1px solid #fff;padding:8px 16px;border-radius:999px}
+  @media(max-width:760px){ .nav-links a:not(.nav-cta){display:none} nav{padding:18px} }
+
+  /* ===== HERO ===== */
+  .hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+    padding:120px 0 80px;position:relative}
+  .hero-status{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:36px;font-weight:500}
+  .hero-status .pip{width:8px;height:8px;background:var(--hi);border-radius:50%;display:inline-block;
+    box-shadow:0 0 0 0 rgba(201,255,59,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,255,59,.5)}70%{box-shadow:0 0 0 12px rgba(201,255,59,0)}100%{box-shadow:0 0 0 0 rgba(201,255,59,0)}}
+  h1.hero-h{
+    font-family:var(--sans);font-weight:300;
+    font-size:clamp(2.6rem,9vw,8.5rem);line-height:.95;letter-spacing:-.04em;
+    margin-bottom:40px;max-width:14ch;
+  }
+  h1.hero-h .it{font-family:var(--serif);font-style:italic;font-weight:300}
+  .hero-lead{font-size:clamp(1.1rem,1.8vw,1.35rem);color:var(--ink-soft);max-width:48ch;line-height:1.5;margin-bottom:40px}
+  .hero-lead b{font-weight:500}
+  .cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;
+    font-weight:500;font-size:15px;cursor:none;border-radius:999px;
+    border:1px solid var(--ink);font-family:inherit;will-change:transform;transition:background .25s,color .25s}
+  @media(pointer:coarse){ .btn{cursor:pointer} }
+  .btn-fill{background:var(--ink);color:var(--bg)}
+  .btn-fill:hover{background:var(--ink-soft)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn .arr{transition:transform .3s}
+  .btn:hover .arr{transform:translateX(4px)}
+  .hero-anchors{display:flex;gap:32px;margin-top:56px;flex-wrap:wrap}
+  .hero-anchors a{font-size:13px;color:var(--muted);transition:color .3s;display:inline-flex;align-items:center;gap:6px}
+  .hero-anchors a:hover{color:var(--ink)}
+  .hero-anchors .num{font-variant-numeric:tabular-nums}
+
+  /* ===== MARQUEE ===== */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:18px 0;background:var(--bg)}
+  .marquee-track{display:flex;gap:52px;white-space:nowrap;animation:scroll 36s linear infinite;
+    font-family:var(--serif);font-style:italic;font-size:24px;font-weight:300;color:var(--ink-soft)}
+  .marquee-track span{display:inline-flex;align-items:center;gap:52px}
+  .marquee-track span::after{content:'✺';color:var(--muted-2);font-style:normal}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ===== SECTION base ===== */
+  section.b{padding:130px 0;position:relative}
+  .sec-label{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:48px;font-weight:500}
+  .sec-label .num{font-family:var(--sans);color:var(--ink)}
+  .sec-h{font-family:var(--sans);font-weight:300;
+    font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:48px;max-width:20ch}
+  .sec-h .it{font-family:var(--serif);font-style:italic}
+
+  /* ===== STORY (timeline) ===== */
+  .timeline{position:relative;padding-left:32px}
+  .timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .t-item{position:relative;padding-bottom:56px}
+  .t-item:last-child{padding-bottom:0}
+  .t-item::before{content:'';position:absolute;left:-32px;top:6px;width:13px;height:13px;
+    background:var(--bg);border:1px solid var(--ink);border-radius:50%}
+  .t-item.now::before{background:var(--hi);border-color:var(--hi);
+    box-shadow:0 0 0 4px rgba(201,255,59,.25)}
+  .t-date{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;
+    font-variant-numeric:tabular-nums;margin-bottom:10px}
+  .t-item h3{font-family:var(--sans);font-weight:500;font-size:clamp(1.3rem,2.2vw,1.7rem);
+    letter-spacing:-.01em;line-height:1.2;margin-bottom:12px}
+  .t-item h3 .it{font-family:var(--serif);font-style:italic;font-weight:400}
+  .t-item p{color:var(--ink-soft);font-size:16px;line-height:1.6;max-width:60ch}
+  .t-item p .it{font-family:var(--serif);font-style:italic}
+  .t-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .t-tags span{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;
+    font-family:ui-monospace,monospace}
+
+  /* ===== FOCUS (current learning) ===== */
+  .focus-card{border:1px solid var(--line);padding:48px;background:rgba(17,17,17,.015);position:relative}
+  .focus-card .badge{position:absolute;top:-10px;left:32px;background:var(--hi);color:var(--ink);
+    font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+  .focus-card h3{font-family:var(--sans);font-weight:400;font-size:clamp(1.4rem,2.4vw,1.9rem);
+    line-height:1.2;margin-bottom:16px;max-width:36ch}
+  .focus-card h3 .it{font-family:var(--serif);font-style:italic}
+  .focus-card p{color:var(--ink-soft);font-size:16px;line-height:1.6;max-width:56ch;margin-bottom:24px}
+  .focus-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;font-size:14px;color:var(--ink-soft)}
+  .focus-list li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+  .focus-list li::before{content:'→';color:var(--muted-2)}
+  @media(max-width:640px){ .focus-list{grid-template-columns:1fr} .focus-card{padding:32px 24px} }
+
+  /* ===== STACK (editorial) ===== */
+  .stack-list{display:flex;flex-direction:column}
+  .stack-row{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:baseline;
+    padding:24px 0;border-top:1px solid var(--line)}
+  .stack-row:last-child{border-bottom:1px solid var(--line)}
+  .stack-row .cat{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .stack-row .items{font-family:var(--sans);font-weight:300;font-size:clamp(1.15rem,2vw,1.7rem);
+    line-height:1.4;letter-spacing:-.01em}
+  .stack-row .items .sep{color:var(--muted-2);margin:0 6px}
+  .stack-row .items .it{font-family:var(--serif);font-style:italic}
+  .stack-row .lvl{font-size:12px;color:var(--muted-2);display:block;margin-top:4px;font-style:italic}
+  @media(max-width:760px){ .stack-row{grid-template-columns:1fr;gap:6px} }
+
+  /* ===== PROJECTS (честно — процесс обучения) ===== */
+  .proj-note{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);
+    max-width:56ch;margin-bottom:48px;line-height:1.5}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+  .proj-cell{padding:32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:flex;flex-direction:column;gap:12px;cursor:none;transition:background .3s;position:relative}
+  @media(pointer:coarse){ .proj-cell{cursor:pointer} }
+  .proj-cell:hover{background:rgba(17,17,17,.02)}
+  .proj-cell:nth-child(2n){border-right:none}
+  .proj-cell .p-tag{font-size:11px;color:var(--muted-2);text-transform:uppercase;letter-spacing:.06em;
+    font-family:ui-monospace,monospace;display:flex;justify-content:space-between;align-items:center}
+  .proj-cell .p-status{color:var(--muted)}
+  .proj-cell .p-status.wip{color:var(--hi);background:rgba(201,255,59,.12);padding:2px 8px;border-radius:999px}
+  .proj-cell h3{font-family:var(--sans);font-weight:400;font-size:1.35rem;letter-spacing:-.01em;line-height:1.2}
+  .proj-cell h3 .it{font-family:var(--serif);font-style:italic}
+  .proj-cell .p-desc{font-size:14px;color:var(--ink-soft);line-height:1.5}
+  .proj-cell .p-stack{font-size:12px;color:var(--muted);font-family:ui-monospace,monospace;margin-top:auto}
+  .proj-cell .p-arr{position:absolute;top:32px;right:32px;font-size:16px;color:var(--muted);transition:transform .3s,color .3s}
+  .proj-cell:hover .p-arr{transform:translate(4px,-4px);color:var(--ink)}
+  @media(max-width:760px){ .proj-grid{grid-template-columns:1fr} .proj-cell{border-right:none} }
+
+  /* ===== CTA ===== */
+  .cta-final{padding:150px 0 120px;border-top:1px solid var(--line);position:relative}
+  .cta-final h2{font-family:var(--sans);font-weight:300;
+    font-size:clamp(2.2rem,7vw,5.5rem);line-height:.98;letter-spacing:-.04em;margin-bottom:40px}
+  .cta-final h2 .it{font-family:var(--serif);font-style:italic}
+  .cta-final .lead{font-size:18px;color:var(--ink-soft);max-width:48ch;margin-bottom:32px}
+  .cta-row-final{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot-in a{color:var(--muted)}.foot-in a:hover{color:var(--ink)}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}html{scroll-behavior:auto}
+    body{cursor:auto}.cursor-dot,.cursor-ring{display:none}
+  }
+</style>
 </head>
 <body>
 
-<!-- Nav -->
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-name">Данил Лысенко</div>
+  <div class="pre-bar"><i id="preFill"></i></div>
+  <div class="pre-meta" id="preMeta">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor-ring" id="cRing"></div>
+<div class="cursor-dot" id="cDot"></div>
+
 <nav>
-    <div class="container nav-inner">
-        <a href="#" class="nav-logo">DL</a>
-        <div class="nav-links">
-            <a href="#about">Обо мне</a>
-            <a href="#stack">Стек</a>
-            <a href="#projects">Проекты</a>
-            <a href="#contacts" class="btn btn-nav">Связаться</a>
-        </div>
-    </div>
+  <a href="#" class="logo">DL<span style="color:var(--hi)">.</span></a>
+  <div class="nav-links">
+    <a href="#story">Путь</a>
+    <a href="#focus">Сейчас</a>
+    <a href="#stack">Стек</a>
+    <a href="#projects">Проекты</a>
+    <a href="#contact" class="nav-cta">Связаться</a>
+  </div>
 </nav>
 
-<!-- Hero -->
-<section class="hero">
-    <div class="container">
-        <div class="hero-status">Open to work</div>
-        <h1>Данил Лысенко</h1>
-        <p class="hero-role">Python-разработчик &middot; Боты &middot; AI &middot; Автоматизация</p>
-        <p class="hero-desc">Telegram-боты, FastAPI-сервисы, интеграции с маркетплейсами, AI-аналитика.<br>Python + aiogram + Playwright + Claude AI. 7 публичных проектов на GitHub, 90+ тестов.</p>
-        <div class="hero-actions">
-            <a href="https://t.me/Daniel_Lysenko33" class="btn btn-primary" target="_blank" rel="noopener">Написать в Telegram</a>
-            <a href="#projects" class="btn btn-ghost">Проекты</a>
-        </div>
+<!-- HERO -->
+<header class="hero wrap">
+  <div class="hero-status"><span class="pip"></span>Ищу первую позицию — junior fullstack / backend</div>
+  <h1 class="hero-h">Данил<br>Лысенко <span class="it">— учусь<br>и строю</span></h1>
+  <p class="hero-lead">
+    Junior-разработчик. Меньше года в активной разработке — но каждый день кодю, читаю чужой код и довожу пет-проекты до чего-то рабочего. Вуз дал базу, <b>глубокое добираю сам</b>. Цель — первая коммерческая команда, где расти быстрее.
+  </p>
+  <div class="cta-row">
+    <a href="#story" class="btn btn-fill" data-magnetic data-cursor="big">Мой путь <span class="arr">→</span></a>
+    <a href="#contact" class="btn btn-ghost" data-magnetic>Написать</a>
+  </div>
+  <div class="hero-anchors">
+    <a href="#story"><span class="num">01</span> История</a>
+    <a href="#focus"><span class="num">02</span> Что учу сейчас</a>
+    <a href="#stack"><span class="num">03</span> Стек</a>
+    <a href="#projects"><span class="num">04</span> Пет-проекты</a>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>aiogram 3</span>
+    <span>Docker</span><span>SQLAlchemy</span><span>TypeScript</span>
+    <span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>aiogram 3</span>
+    <span>Docker</span><span>SQLAlchemy</span><span>TypeScript</span>
+  </div>
+</div>
+
+<!-- STORY (timeline — честная история роста) -->
+<section class="b wrap" id="story">
+  <div class="sec-label reveal"><span class="num">(01)</span> Мой путь</div>
+  <h2 class="sec-h reveal">Как я сюда <span class="it">попал</span>.</h2>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <div class="t-date">Начало — Вуз</div>
+      <h3>Информационная безопасность <span class="it">+ AI / Big Data</span></h3>
+      <p>Программирование пришло через учёбу. Вуз дал фундамент: алгоритмы, базы данных, сети, основы машинного обучения. База есть — но понятно, что до <span class="it">продакшн-уровня</span> одному курсу далеко.</p>
+      <div class="t-tags"><span>Python</span><span>алгоритмы</span><span>БД</span><span>ML basics</span></div>
     </div>
+    <div class="t-item reveal">
+      <div class="t-date">Дальше — Сам</div>
+      <h3>Пет-проекты и <span class="it">чужой код</span></h3>
+      <p>Понял, что вуз не научит писать продукты. Стал разбирать реальные библиотеки, повторять туториалы целиком, ломать и чинить. Первые Telegram-боты были страшные — зато научился читать traceback'и и документацию.</p>
+      <div class="t-tags"><span>aiogram 3</span><span>FastAPI</span><span>SQLite</span><span>git</span></div>
+    </div>
+    <div class="t-item now reveal">
+      <div class="t-date">Сейчас — рост</div>
+      <h3>Углубляюсь в <span class="it">backend и fullstack</span></h3>
+      <p>Перестал хвататься за новые фреймворки. Сосредоточился на <span class="it">глубине</span>: FastAPI + PostgreSQL + React как основной стек, архитектура, тестирование, деплой. Довожу пет-проекты до честного рабочего состояния вместо старта новых.</p>
+      <div class="t-tags"><span>FastAPI</span><span>PostgreSQL</span><span>React 18</span><span>Docker</span><span>тесты</span></div>
+    </div>
+  </div>
 </section>
 
-<!-- About -->
-<section class="about" id="about">
-    <div class="container">
-        <h2>Обо мне</h2>
-        <div class="about-grid">
-            <div class="about-text">
-                <p>21 год, Армавир. Пишу на Python: Telegram-боты, REST API, парсеры, AI-интеграции. Работаю с WB/Ozon API, Playwright, Claude AI. Код покрыт тестами, проекты задеплоены и работают.</p>
-                <p>Учусь в Московском финансовом университете «Синергия» (Искусственный интеллект и большие данные). Ищу позицию Python-разработчика от 150K, готов к удалёнке.</p>
-            </div>
-            <div class="about-facts">
-                <div class="fact">
-                    <span class="fact-num">7</span>
-                    <span class="fact-label">публичных проектов на GitHub</span>
-                </div>
-                <div class="fact">
-                    <span class="fact-num">90+</span>
-                    <span class="fact-label">unit-тестов (pytest)</span>
-                </div>
-                <div class="fact">
-                    <span class="fact-num">5</span>
-                    <span class="fact-label">Telegram-ботов в production</span>
-                </div>
-            </div>
-        </div>
-    </div>
+<!-- FOCUS (что учу сейчас) -->
+<section class="b wrap" id="focus">
+  <div class="sec-label reveal"><span class="num">(02)</span> Что я учу сейчас</div>
+  <div class="focus-card reveal">
+    <span class="badge">В фокусе</span>
+    <h3>Закрываю пробелы до уровня <span class="it">рабочего junior</span></h3>
+    <p>Не распыляюсь на новое — добираю то, что реально спрашивают на собеседованиях и нужно в проде каждый день.</p>
+    <ul class="focus-list">
+      <li>SQL: JOIN'ы, индексы, план запросов</li>
+      <li>Docker и деплой на VPS</li>
+      <li>Тесты: pytest, покрытие</li>
+      <li>REST API: контракты, валидация</li>
+      <li>Git: ветки, ревью, конфликт-резолв</li>
+      <li>Async Python: asyncio глубже</li>
+      <li>React: хуки, состояние, запросы</li>
+      <li>Чистый код и рефакторинг</li>
+    </ul>
+  </div>
 </section>
 
-<!-- Stack -->
-<section class="stack" id="stack">
-    <div class="container">
-        <h2>Технологии</h2>
-        <div class="stack-groups">
-            <div class="stack-group">
-                <h3>Backend & Боты</h3>
-                <div class="stack-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">FastAPI</span>
-                    <span class="tag">aiogram 3</span>
-                    <span class="tag">asyncio</span>
-                    <span class="tag">pydantic</span>
-                </div>
-            </div>
-            <div class="stack-group">
-                <h3>Маркетплейсы & API</h3>
-                <div class="stack-tags">
-                    <span class="tag">WB API</span>
-                    <span class="tag">Ozon API</span>
-                    <span class="tag">REST API</span>
-                    <span class="tag">httpx</span>
-                </div>
-            </div>
-            <div class="stack-group">
-                <h3>AI & Парсинг</h3>
-                <div class="stack-tags">
-                    <span class="tag">Claude AI</span>
-                    <span class="tag">Playwright</span>
-                    <span class="tag">NLP</span>
-                    <span class="tag">browser-use</span>
-                </div>
-            </div>
-            <div class="stack-group">
-                <h3>Data & Infra</h3>
-                <div class="stack-tags">
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">SQLite</span>
-                    <span class="tag">SQLAlchemy</span>
-                    <span class="tag">pytest</span>
-                    <span class="tag">Git</span>
-                </div>
-            </div>
-        </div>
+<!-- STACK (честно, с уровнями) -->
+<section class="b wrap" id="stack">
+  <div class="sec-label reveal"><span class="num">(03)</span> Стек</div>
+  <h2 class="sec-h reveal">Чем <span class="it">владею</span>, чем — учусь.</h2>
+  <div class="stack-list">
+    <div class="stack-row reveal">
+      <span class="cat">Backend</span>
+      <span>
+        <span class="items">Python <span class="sep">·</span> FastAPI <span class="sep">·</span> SQLAlchemy <span class="sep">·</span> <span class="it">asyncio</span></span>
+        <span class="lvl">уверенно — основной стек</span>
+      </span>
     </div>
+    <div class="stack-row reveal">
+      <span class="cat">Frontend</span>
+      <span>
+        <span class="items">React <span class="sep">·</span> TypeScript <span class="sep">·</span> Tailwind</span>
+        <span class="lvl">рабочий уровень, углубляю</span>
+      </span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="cat">Базы данных</span>
+      <span>
+        <span class="items">PostgreSQL <span class="sep">·</span> <span class="it">SQLite</span> <span class="sep">·</span> pgvector</span>
+        <span class="lvl">базовый SQL уверенно, индексы — учу</span>
+      </span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="cat">Telegram</span>
+      <span>
+        <span class="items">aiogram 3 <span class="sep">·</span> Telethon <span class="sep">·</span> Mini Apps</span>
+        <span class="lvl">много практики на пет-проектах</span>
+      </span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="cat">AI / ML</span>
+      <span>
+        <span class="items">Claude API <span class="sep">·</span> <span class="it">RAG</span> <span class="sep">·</span> faster-whisper</span>
+        <span class="lvl">знаком на уровне интеграции</span>
+      </span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="cat">Infra</span>
+      <span>
+        <span class="items">Docker <span class="sep">·</span> VPS <span class="sep">·</span> systemd <span class="sep">·</span> git</span>
+        <span class="lvl">базовый деплой, углубляю</span>
+      </span>
+    </div>
+  </div>
 </section>
 
-<!-- Projects -->
-<section class="projects" id="projects">
-    <div class="container">
-        <h2>Проекты</h2>
-        <div class="projects-grid">
+<!-- PROJECTS (честно: пет-проекты, процесс обучения) -->
+<section class="b wrap" id="projects">
+  <div class="sec-label reveal"><span class="num">(04)</span> Пет-проекты</div>
+  <h2 class="sec-h reveal">Что я <span class="it">строил</span>, чтобы научиться.</h2>
+  <p class="proj-note reveal">
+    Это не «готовые продукты». Это учебные проекты, на которых я набивал руку — где-то довёл до рабочего состояния, где-то ещё в процессе. Честно показываю как есть.
+  </p>
+  <div class="proj-grid">
 
-            <article class="project-card">
-                <div class="project-num">01</div>
-                <h3>WB SEO Auditor</h3>
-                <p class="project-desc">Telegram-бот для SEO-аудита карточек Wildberries. Парсит карточку по артикулу через Playwright, анализирует через Claude AI: заголовок, описание, характеристики, фото, отзывы. Выдаёт оценку и рекомендации.</p>
-                <ul class="project-highlights">
-                    <li>Парсинг карточки WB через Playwright</li>
-                    <li>AI-анализ SEO: заголовок, описание, фото</li>
-                    <li>45 unit-тестов (pytest)</li>
-                    <li>Rate limiting, антибан, retry-логика</li>
-                </ul>
-                <div class="project-stack">
-                    <span>Python</span>
-                    <span>aiogram 3</span>
-                    <span>Playwright</span>
-                    <span>Claude AI</span>
-                </div>
-                <a href="https://github.com/dlysenko-dev/plamya-core" class="project-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-            </article>
+    <a class="proj-cell reveal" href="https://github.com/dlysenko-dev/plamya-core" target="_blank" rel="noopener" data-cursor="big">
+      <div class="p-tag"><span>AI · автоматизация</span><span class="p-status wip">в работе</span></div>
+      <h3>Plamya <span class="it">— для селлеров WB</span></h3>
+      <p class="p-desc">Самый амбициозный: AI-инструменты для маркетплейс-селлеров. SEO-аудитор, сканер лидов. Учит работать с API WB/Ozon.</p>
+      <div class="p-stack">Python · aiogram 3 · Playwright</div>
+      <span class="p-arr">↗</span>
+    </a>
 
-            <article class="project-card">
-                <div class="project-num">02</div>
-                <h3>Max Bots Hub</h3>
-                <p class="project-desc">SaaS-платформа для создания ботов в мессенджере MAX. Мультитенант-архитектура, конструктор сценариев, REST API, JWT-авторизация. Два шаблона ботов из коробки.</p>
-                <ul class="project-highlights">
-                    <li>FastAPI + мультитенант-архитектура</li>
-                    <li>JWT-авторизация, Telegram OAuth</li>
-                    <li>Конструктор сценариев с шаблонами</li>
-                    <li>Webhook-менеджмент для ботов</li>
-                </ul>
-                <div class="project-stack">
-                    <span>Python</span>
-                    <span>FastAPI</span>
-                    <span>SQLAlchemy</span>
-                    <span>JWT</span>
-                </div>
-                <a href="https://github.com/dlysenko-dev/max-bots-hub" class="project-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-            </article>
+    <a class="proj-cell reveal" href="https://github.com/dlysenko-dev/max-bots-hub" target="_blank" rel="noopener" data-cursor="big">
+      <div class="p-tag"><span>SaaS · fullstack</span><span class="p-status wip">в работе</span></div>
+      <h3>Max Bots Hub <span class="it">— конструктор ботов</span></h3>
+      <p class="p-desc">Мульти-тенант SaaS: FastAPI бэкенд + React фронт. Учит архитектуре сложных систем и RAG.</p>
+      <div class="p-stack">FastAPI · React · PostgreSQL · RAG</div>
+      <span class="p-arr">↗</span>
+    </a>
 
-            <article class="project-card">
-                <div class="project-num">03</div>
-                <h3>AI Psychologist</h3>
-                <p class="project-desc">Telegram Mini App — AI-психолог с кризисным детектором. KMSI-R тестирование денежных установок, JWT-авторизация через Telegram WebApp, PostgreSQL для истории сессий.</p>
-                <ul class="project-highlights">
-                    <li>Кризисный детектор (RU/EN, 20+ паттернов)</li>
-                    <li>KMSI-R тест: 4 шкалы денежных установок</li>
-                    <li>46 unit-тестов (pytest)</li>
-                    <li>Telegram WebApp авторизация (HMAC)</li>
-                </ul>
-                <div class="project-stack">
-                    <span>Python</span>
-                    <span>FastAPI</span>
-                    <span>PostgreSQL</span>
-                    <span>Claude AI</span>
-                </div>
-                <a href="https://github.com/dlysenko-dev/ai-psychologist" class="project-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-            </article>
+    <a class="proj-cell reveal" href="https://github.com/dlysenko-dev/ai-psychologist" target="_blank" rel="noopener" data-cursor="big">
+      <div class="p-tag"><span>AI · RAG</span><span class="p-status wip">в работе</span></div>
+      <h3>AI Psychologist <span class="it">— RAG-терапия</span></h3>
+      <p class="p-desc">AI с векторным поиском по базе знаний. Первый раз устроил RAG «по-настоящему» — pgvector + Claude.</p>
+      <div class="p-stack">FastAPI · React · pgvector · Claude</div>
+      <span class="p-arr">↗</span>
+    </a>
 
-            <article class="project-card">
-                <div class="project-num">04</div>
-                <h3>Voice Dictation</h3>
-                <p class="project-desc">Десктопное приложение для голосовой диктовки. Whisper для распознавания речи, системный трей, горячие клавиши. Вставляет текст в любое активное окно.</p>
-                <ul class="project-highlights">
-                    <li>Whisper — распознавание речи</li>
-                    <li>Системный трей + горячие клавиши</li>
-                    <li>Автовставка в активное окно</li>
-                    <li>Поддержка русского и английского</li>
-                </ul>
-                <div class="project-stack">
-                    <span>Python</span>
-                    <span>Whisper</span>
-                    <span>PyQt</span>
-                    <span>pynput</span>
-                </div>
-                <a href="https://github.com/dlysenko-dev/voice-dictation" class="project-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-            </article>
+    <a class="proj-cell reveal" href="https://github.com/dlysenko-dev/voice-dictation" target="_blank" rel="noopener" data-cursor="big">
+      <div class="p-tag"><span>desktop · STT</span><span class="p-status">черновик</span></div>
+      <h3>Voice Dictation <span class="it">— STT для Windows</span></h3>
+      <p class="p-desc">Десктоп-приложение с офлайн-распознаванием. Учит сборке в PyInstaller и работе с системным API.</p>
+      <div class="p-stack">Python · faster-whisper · PyInstaller</div>
+      <span class="p-arr">↗</span>
+    </a>
 
-            <article class="project-card">
-                <div class="project-num">05</div>
-                <h3>PLAMYA Core</h3>
-                <p class="project-desc">Монорепо с инфраструктурой: shared-библиотека (AI-клиент, memory, security), biz_scanner для лидогенерации, деплой-скрипты. Общая кодовая база для всех проектов.</p>
-                <ul class="project-highlights">
-                    <li>Shared-библиотека: AI, browser, memory</li>
-                    <li>4-слойная защита от prompt injection</li>
-                    <li>Biz Scanner: парсинг + AI-квалификация лидов</li>
-                    <li>1800+ бизнесов в базе</li>
-                </ul>
-                <div class="project-stack">
-                    <span>Python</span>
-                    <span>Playwright</span>
-                    <span>SQLite</span>
-                    <span>Claude AI</span>
-                </div>
-                <a href="https://github.com/dlysenko-dev/plamya-core" class="project-link" target="_blank" rel="noopener">GitHub &rarr;</a>
-            </article>
+    <a class="proj-cell reveal" href="https://github.com/dlysenko-dev/telegram-booking-bot" target="_blank" rel="noopener" data-cursor="big">
+      <div class="p-tag"><span>Telegram · CRUD</span><span class="p-status">черновик</span></div>
+      <h3>Booking Bot <span class="it">— запись на услуги</span></h3>
+      <p class="p-desc">Один из первых ботов: каталог, календарь, напоминания. Учит CRUD и работе с состоянием.</p>
+      <div class="p-stack">aiogram 3 · SQLite</div>
+      <span class="p-arr">↗</span>
+    </a>
 
-        </div>
-    </div>
+    <a class="proj-cell reveal" href="https://github.com/dlysenko-dev/wb-shtraf-shield" target="_blank" rel="noopener" data-cursor="big">
+      <div class="p-tag"><span>автоматизация</span><span class="p-status">черновик</span></div>
+      <h3>Штраф Shield <span class="it">— мониторинг</span></h3>
+      <p class="p-desc">Мониторинг штрафов WB с алертами. Учит фоновым задачам и расписаниям (cron/scheduler).</p>
+      <div class="p-stack">Python · Telegram · scheduler</div>
+      <span class="p-arr">↗</span>
+    </a>
+
+  </div>
 </section>
 
-<!-- Contacts -->
-<section class="contacts" id="contacts">
-    <div class="container">
-        <h2>Контакты</h2>
-        <p class="contacts-text">Открыт к предложениям. Отвечаю в течение нескольких часов.</p>
-        <div class="contacts-grid">
-            <a href="https://t.me/Daniel_Lysenko33" class="contact-card" target="_blank" rel="noopener">
-                <div class="contact-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="currentColor"/></svg>
-                </div>
-                <span class="contact-label">Telegram</span>
-                <span class="contact-value">@Daniel_Lysenko33</span>
-            </a>
-            <a href="https://github.com/dlysenko-dev" class="contact-card" target="_blank" rel="noopener">
-                <div class="contact-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill="currentColor"/></svg>
-                </div>
-                <span class="contact-label">GitHub</span>
-                <span class="contact-value">dlysenko-dev</span>
-            </a>
-            <a href="mailto:1evgeniyonegin1@gmail.com" class="contact-card">
-                <div class="contact-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/></svg>
-                </div>
-                <span class="contact-label">Email</span>
-                <span class="contact-value">1evgeniyonegin1@gmail.com</span>
-            </a>
-        </div>
-    </div>
+<!-- CTA -->
+<section class="cta-final wrap" id="contact">
+  <div class="sec-label reveal"><span class="num">(05)</span> Контакты</div>
+  <h2 class="reveal">Ищу первую<br>команду. <span class="it">Готов учиться.</span></h2>
+  <p class="lead reveal">Открыт к junior / trainee позициям fullstack или backend. Готов к тестовому, ревью кода, тех-интервью. Отвечаю быстро.</p>
+  <div class="cta-row-final reveal">
+    <a href="https://t.me/Daniel_Lysenko33" target="_blank" rel="noopener" class="btn btn-fill" data-magnetic data-cursor="big">@Daniel_Lysenko33 <span class="arr">→</span></a>
+    <a href="mailto:1evgeniyonegin1@gmail.com" class="btn btn-ghost" data-magnetic>Email</a>
+    <a href="https://github.com/dlysenko-dev" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>GitHub</a>
+  </div>
 </section>
 
 <footer>
-    <div class="container">
-        <p>&copy; 2026 Данил Лысенко</p>
-    </div>
+  <div class="wrap foot-in">
+    <span>© 2026 Данил Лысенко · Junior Fullstack Developer</span>
+    <span>
+      <a href="https://github.com/dlysenko-dev" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://t.me/Daniel_Lysenko33" target="_blank" rel="noopener">Telegram</a>
+    </span>
+  </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script>
-// Smooth scroll for nav links
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-    });
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+
+/* PRELOADER */
+(function(){
+  const fill=document.getElementById('preFill'),meta=document.getElementById('preMeta'),pl=document.getElementById('preloader');
+  let p=0;const t=setInterval(()=>{
+    p=Math.min(100,p+Math.random()*18+6);fill.style.transform=`scaleX(${p/100})`;meta.textContent=Math.floor(p)+'%';
+    if(p>=100){clearInterval(t);setTimeout(()=>{pl.classList.add('done');startHero();},250);}
+  },120);
+})();
+
+/* LENIS + GSAP */
+gsap.registerPlugin(ScrollTrigger);
+let lenis;
+if(!reduce && typeof Lenis!=='undefined'){
+  lenis=new Lenis({duration:1.2,smoothWheel:true,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+}
+
+/* HERO reveal */
+function startHero(){
+  gsap.from('.hero-status',{y:20,opacity:0,duration:.8,ease:'power3.out'});
+  gsap.from('.hero-h',{y:60,opacity:0,duration:1.1,ease:'power3.out',delay:.1});
+  gsap.from('.hero-lead',{y:30,opacity:0,duration:.9,ease:'power3.out',delay:.3});
+  gsap.from('.cta-row',{y:20,opacity:0,duration:.8,ease:'power3.out',delay:.45});
+  gsap.from('.hero-anchors',{y:20,opacity:0,duration:.8,ease:'power3.out',delay:.55});
+  gsap.from('nav',{y:-20,opacity:0,duration:.8,ease:'power3.out'});
+}
+
+/* Reveal on scroll */
+document.querySelectorAll('.reveal').forEach(el=>{
+  ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:()=>el.classList.add('in')});
 });
 
-// Navbar background on scroll
-const nav = document.querySelector('nav');
-window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-});
+/* CUSTOM CURSOR */
+if(!coarse && !reduce){
+  const dot=document.getElementById('cDot'),ring=document.getElementById('cRing');
+  let mx=0,my=0,rx=0,ry=0;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;
+    dot.style.transform=`translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`;});
+  (function r(){rx+=(mx-rx)*0.15;ry+=(my-ry)*0.15;
+    ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;requestAnimationFrame(r);})();
+  document.querySelectorAll('[data-cursor="big"]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('big'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('big'));
+  });
+}
 
-// Reveal animations
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.project-card, .stack-group, .contact-card, .fact').forEach(el => {
-    observer.observe(el);
-});
+/* MAGNETIC BUTTONS */
+if(!coarse && !reduce && typeof gsap!=='undefined'){
+  document.querySelectorAll('[data-magnetic]').forEach(btn=>{
+    const xTo=gsap.quickTo(btn,'x',{duration:.5,ease:'power3'}),yTo=gsap.quickTo(btn,'y',{duration:.5,ease:'power3'});
+    btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();
+      xTo((e.clientX-(r.left+r.width/2))*.4);yTo((e.clientY-(r.top+r.height/2))*.4);});
+    btn.addEventListener('mouseleave',()=>{xTo(0);yTo(0);});
+  });
+}
 </script>
-
 </body>
 </html>
